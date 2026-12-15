@@ -33,7 +33,6 @@ dependencies:
     - ds
     - entity_reference_revisions
     - field_group
-    - social_media
     - text
     - user
 third_party_settings:
@@ -68,7 +67,6 @@ third_party_settings:
         - field_paragraphs
         - field_event_time
         - field_author
-        - field_social_media_share
         - field_event_end_time
     fields:
       node_title:
@@ -99,8 +97,20 @@ third_party_settings:
       weight: 6
       format_type: pattern_formatter
       format_settings:
-        show_empty_fields: '1'
+        show_empty_fields: true
+        label_as_html: false
         pattern: dates_field_group_event
+        pattern_mapping:
+          'fields:field_display_period':
+            plugin: fields
+            source: field_display_period
+            destination: dates_content
+            weight: 0
+          'fields:field_time_limit':
+            plugin: fields
+            source: field_time_limit
+            destination: time_limits
+            weight: 1
         variants:
           figure: large
           icon_field_group: location
@@ -116,21 +126,9 @@ third_party_settings:
           popup_card: default
           topical_content: default
           topics_and_life_situations: default
-        pattern_mapping:
-          'fields:field_display_period':
-            destination: dates_content
-            weight: 0
-            plugin: fields
-            source: field_display_period
-          'fields:field_time_limit':
-            destination: time_limits
-            weight: 1
-            plugin: fields
-            source: field_time_limit
         pattern_settings:
           dates_field_group_event:
             use_smaller_font_size: 0
-        label_as_html: 0
 id: node.notice.default
 targetEntityType: node
 bundle: notice
@@ -214,6 +212,7 @@ content:
     label: hidden
     settings:
       link_to_entity: false
+      link_rel: canonical
     third_party_settings: {  }
     weight: 5
     region: main_image_caption
@@ -233,13 +232,6 @@ content:
       link: ''
     third_party_settings: {  }
     weight: 8
-    region: main_content
-  field_social_media_share:
-    type: social_media_default
-    label: inline
-    settings: {  }
-    third_party_settings: {  }
-    weight: 10
     region: main_content
   field_time_limit:
     type: datetime_default
@@ -296,6 +288,7 @@ hidden:
   field_minisites: true
   field_no_category_topics: true
   field_search_keywords: true
+  field_social_media_share: true
   field_topic: true
   field_topics: true
   langcode: true

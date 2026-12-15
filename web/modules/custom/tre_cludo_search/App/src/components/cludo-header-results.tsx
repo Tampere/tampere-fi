@@ -5,9 +5,10 @@ import { setGlobalSearchMode, getGlobalSearchMode } from "../lib/globalSearchMod
 
 interface CludoHeaderResultsProps {
   showResults?: boolean;
+  linkFocusable?: boolean;
 }
 
-const CludoHeaderResults = ({showResults}: CludoHeaderResultsProps) => {
+const CludoHeaderResults = ({showResults, linkFocusable = true}: CludoHeaderResultsProps) => {
   const [searchInputState, searchInputDispatchers] = useSearchInput();
   
   // Function gets the current search domain mode and toggles it.
@@ -31,6 +32,7 @@ const CludoHeaderResults = ({showResults}: CludoHeaderResultsProps) => {
         href="#"
         onClick={(e) => toggleResults(e)}
         className="search-page__header__results__link"
+        tabIndex={linkFocusable ? undefined : -1}
       >
         {getGlobalSearchMode() === "external"
           ? t("translation:controls:internal_search_label")

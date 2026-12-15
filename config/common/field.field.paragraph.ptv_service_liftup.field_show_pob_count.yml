@@ -1,0 +1,23 @@
+uuid: ce872ed5-2d73-4cd0-a853-821e9fb9f15b
+langcode: fi
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_show_pob_count
+    - paragraphs.paragraphs_type.ptv_service_liftup
+id: paragraph.ptv_service_liftup.field_show_pob_count
+field_name: field_show_pob_count
+entity_type: paragraph
+bundle: ptv_service_liftup
+label: 'Näytä palvelupaikkojen lukumäärät'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: Käytössä
+  off_label: 'Pois päältä'
+field_type: boolean

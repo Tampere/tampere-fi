@@ -17,6 +17,10 @@ dependencies:
     - field.field.paragraph.ptv_service_liftup.field_pob_displayed_fields
     - field.field.paragraph.ptv_service_liftup.field_service
     - field.field.paragraph.ptv_service_liftup.field_service_displayed_fields
+    - field.field.paragraph.ptv_service_liftup.field_show_e_service_count
+    - field.field.paragraph.ptv_service_liftup.field_show_phone_service_count
+    - field.field.paragraph.ptv_service_liftup.field_show_pob_count
+    - field.field.paragraph.ptv_service_liftup.field_show_web_page_count
     - field.field.paragraph.ptv_service_liftup.field_web_displayed_fields
     - paragraphs.paragraphs_type.ptv_service_liftup
   module:
@@ -34,9 +38,13 @@ third_party_settings:
         - field_heading__requirements
         - field_heading__basic_info
         - field_heading__e_service
+        - field_show_e_service_count
         - field_heading__phone_service
+        - field_show_phone_service_count
         - field_heading__pob
+        - field_show_pob_count
         - field_heading__web_page
+        - field_show_web_page_count
       label: Yliajo-otsikot
       region: content
       parent_name: ''
@@ -86,13 +94,13 @@ content:
     third_party_settings: {  }
   field_heading__phone_service:
     type: heading
-    weight: 13
+    weight: 14
     region: content
     settings: {  }
     third_party_settings: {  }
   field_heading__pob:
     type: heading
-    weight: 14
+    weight: 16
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -104,7 +112,7 @@ content:
     third_party_settings: {  }
   field_heading__web_page:
     type: heading
-    weight: 15
+    weight: 18
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -172,6 +180,34 @@ content:
           add: Lisää
       limited_field_widgets:
         limit_values: 0
+  field_show_e_service_count:
+    type: boolean_checkbox
+    weight: 13
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_show_phone_service_count:
+    type: boolean_checkbox
+    weight: 15
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_show_pob_count:
+    type: boolean_checkbox
+    weight: 17
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_show_web_page_count:
+    type: boolean_checkbox
+    weight: 19
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_web_displayed_fields:
     type: options_buttons
     weight: 5

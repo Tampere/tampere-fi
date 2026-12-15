@@ -1,0 +1,11 @@
+--- a/src/Plugin/Field/FieldType/MigrateOverrideFieldItem.php
++++ b/src/Plugin/Field/FieldType/MigrateOverrideFieldItem.php
+@@ -14,7 +14,7 @@
+  *   label = @Translation("Migrate Overide data field"),
+  *   description = @Translation("A field to hold migrate override data"),
+- *   category = @Translation("Migrate"),
++ *   category = "general",
+  *   default_widget = "override_widget_default",
+  *   default_formatter = "override_formatter_default"
+  * )
+  */

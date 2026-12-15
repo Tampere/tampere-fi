@@ -1,0 +1,23 @@
+uuid: de2c054b-8409-4434-b20d-46390880ce67
+langcode: fi
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_show_phone_service_count
+    - paragraphs.paragraphs_type.ptv_service_liftup
+id: paragraph.ptv_service_liftup.field_show_phone_service_count
+field_name: field_show_phone_service_count
+entity_type: paragraph
+bundle: ptv_service_liftup
+label: 'Näytä puhelinkanavien lukumäärät'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: Käytössä
+  off_label: 'Pois päältä'
+field_type: boolean

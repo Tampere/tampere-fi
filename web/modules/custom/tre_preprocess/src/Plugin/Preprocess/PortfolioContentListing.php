@@ -94,6 +94,10 @@ class PortfolioContentListing extends TrePreProcessPluginBase {
         'text' => $this->t('See all contents in this section', [], ['context' => 'Portfolio content listing paragraph']),
         'url' => $listing_node->toUrl()->toString(TRUE)->getGeneratedUrl(),
       ];
+      $listing_title = $translated_paragraph->get('field_listing_title')->getString();
+      if ($listing_title !== '') {
+        $previous_content_link['accessible_label'] = $this->t('All contents in the listing @title', ['@title' => $listing_title]);
+      }
 
       $variables['listing_links'][] = $previous_content_link;
     }

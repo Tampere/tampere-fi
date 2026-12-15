@@ -187,7 +187,7 @@ $field-sections-v-gutter-desktop: $space-xl;
     }
   }
 
-&-series-info {
+  &-series-info {
     background-color: clr(series-info-background);
     padding: $space-xs $space-s; 
     
@@ -200,6 +200,15 @@ $field-sections-v-gutter-desktop: $space-xl;
       font-size: $font-18;   
       line-height: 28px;
       padding: $space-xs $space-l;
+    }
+  }
+
+  // After removing some share buttons make sure that the last author field respects the set spacings.
+  &-authors:last-of-type {
+    margin-bottom: $gutter-medium;
+
+    @include large {
+      margin-bottom: $gutter-large;
     }
   }
 }

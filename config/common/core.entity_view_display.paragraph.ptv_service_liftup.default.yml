@@ -17,6 +17,10 @@ dependencies:
     - field.field.paragraph.ptv_service_liftup.field_pob_displayed_fields
     - field.field.paragraph.ptv_service_liftup.field_service
     - field.field.paragraph.ptv_service_liftup.field_service_displayed_fields
+    - field.field.paragraph.ptv_service_liftup.field_show_e_service_count
+    - field.field.paragraph.ptv_service_liftup.field_show_phone_service_count
+    - field.field.paragraph.ptv_service_liftup.field_show_pob_count
+    - field.field.paragraph.ptv_service_liftup.field_show_web_page_count
     - field.field.paragraph.ptv_service_liftup.field_web_displayed_fields
     - paragraphs.paragraphs_type.ptv_service_liftup
   module:
@@ -91,6 +95,46 @@ content:
             lb-col: false
             classes: {  }
     weight: 0
+    region: content
+  field_show_e_service_count:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  field_show_phone_service_count:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  field_show_pob_count:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  field_show_web_page_count:
+    type: boolean
+    label: above
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 12
     region: content
 hidden:
   field_field_selection_help: true

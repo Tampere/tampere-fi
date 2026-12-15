@@ -149,6 +149,51 @@
     }
 
   }
+
+  // Paired layout: each tab renders its button directly above its
+  // own content so the keyboard tab order follows the visual structure.
+  &--paired {
+    border-top: $border-contact;
+    display: grid;
+    grid-template-columns: 1fr;
+
+    #{$base_class}__tab {
+      display: contents;
+    }
+    // Group all tab titles before the content panels.
+    // This only changes the visual order, not the DOM (or keyboard focus order).
+    #{$base_class}__title-wrapper {
+      order: 1;
+    }
+
+    #{$base_class}__content {
+      order: 2;
+    }
+
+    #{$base_class}__title-wrapper--bordered {
+      border-top: 2px solid clr(background);
+    }
+
+    @include medium {
+      grid-template-columns: repeat(var(--tab-count, 1), 1fr);
+
+      #{$base_class}__title-wrapper {
+        order: 0;
+        grid-row: 1;
+      }
+
+      #{$base_class}__content {
+        order: 0;
+        grid-row: 2;
+        grid-column: 1 / -1;
+      }
+
+      #{$base_class}__title-wrapper--bordered {
+        border-top: 0;
+        border-left: 2px solid clr(background);
+      }
+    }
+  }
 }
 
 // Horizontal accordion used in tabbed container. Overrides the inherited background color and border.

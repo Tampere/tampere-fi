@@ -4,61 +4,121 @@
 
 {% set horizontal_accordion__heading_level = horizontal_accordion__heading_level|default(3) %}
 
-<div {{ bem(horizontal_accordion__base_class, horizontal_accordion__modifiers, horizontal_accordion__blockname) }}>
-  <div {{ bem("item-container", horizontal_accordion__item_container__modifiers, horizontal_accordion__base_class) }}>
+{% if horizontal_accordion__paired %}
+  {#
+   * Paired layout: each tab renders its button followed by its content, 
+   * so the keyboard tab order works correctly.
+   * Order: (tab button -> its content -> next tab button -> its content).
+   * Used (currently only) by place-of-business-contact.
+   #}
+  <div {{ bem(horizontal_accordion__base_class, (horizontal_accordion__modifiers|default([]))|merge(['paired']), horizontal_accordion__blockname) }} style="--tab-count: {{ available_tabs|length }}">
     {% for tab in available_tabs %}
-      <h{{ horizontal_accordion__heading_level }} {{ bem(horizontal_accordion__title_wrapper__base_class|default("title-wrapper"), horizontal_accordion__title_wrapper__modifiers, horizontal_accordion__base_class)}}>
-        <button
-          aria-controls="horizontal-accordion-content-section-{{ horizontal_accordion__paragraph_id }}-{{ loop.index }}"
-          aria-expanded="false"
-          {{ bem("button", horizontal_accordion__button__modifiers, horizontal_accordion__base_class, [ 'accordion-heading' ]) }}
-          id="horizontal-accordion-button-{{ horizontal_accordion__paragraph_id}}-{{ loop.index }}"
-        >
-          <span {{ bem(horizontal_accordion__title__base_class|default("title"), horizontal_accordion__title__modifiers, horizontal_accordion__base_class, [ "hyphenate" ]) }}>
-            {{ tab.title }}
-          </span>
+      <div {{ bem("tab", [], horizontal_accordion__base_class) }}>
+        <h{{ horizontal_accordion__heading_level }} {{ bem("title-wrapper", loop.first ? [] : ['bordered'], horizontal_accordion__base_class) }}>
+          <button
+            aria-controls="horizontal-accordion-content-section-{{ horizontal_accordion__paragraph_id }}-{{ loop.index }}"
+            aria-expanded="false"
+            {{ bem("button", [], horizontal_accordion__base_class, [ 'accordion-heading' ]) }}
+            id="horizontal-accordion-button-{{ horizontal_accordion__paragraph_id }}-{{ loop.index }}"
+          >
+            <span {{ bem("title", [], horizontal_accordion__base_class, [ "hyphenate" ]) }}>
+              {{ tab.title }}
+            </span>
 
-          {% include "@atoms/04-images/icons/_icon.twig" with {
-            icon_blockname: horizontal_accordion__base_class,
-            icon_base_class: "icon",
-            icon_name: "arrow-plain-new",
-            icon_decorative: true,
-          } %}
-        </button>
-      </h{{ horizontal_accordion__heading_level }}>
+            {% include "@atoms/04-images/icons/_icon.twig" with {
+              icon_blockname: horizontal_accordion__base_class,
+              icon_base_class: "icon",
+              icon_name: "arrow-plain-new",
+              icon_decorative: true,
+            } %}
+          </button>
+        </h{{ horizontal_accordion__heading_level }}>
+
+        {% set paired_content_modifiers = tab.accordion_content_modifiers|default([]) %}
+        <div
+          id="horizontal-accordion-content-section-{{ horizontal_accordion__paragraph_id }}-{{ loop.index }}"
+          {{ bem("content", paired_content_modifiers, horizontal_accordion__base_class, [ 'accordion-content-section' ]) }}
+          aria-labelledby="horizontal-accordion-button-{{ horizontal_accordion__paragraph_id }}-{{ loop.index }}"
+          aria-hidden="true"
+        >
+          {{ tab.content }}
+
+          {% if tab.accessibility_sentences %}
+            {% set accessibility_content %}
+              {% include "@molecules/accessibility-info/accessibility-info.twig" with {
+                accessibility_information_list: tab.accessibility_sentences
+              } only %}
+            {% endset %}
+
+            <div {{ bem("accessibility-accordion", [], horizontal_accordion__base_class) }}>
+              {% include "@organisms/accordion/accordion-item.twig" with {
+                accordion_heading: "Accurate accessibility information"|t,
+                accordion_content: accessibility_content,
+                attributes: []
+              } %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
     {% endfor %}
   </div>
+{% else %}
+  <div {{ bem(horizontal_accordion__base_class, horizontal_accordion__modifiers, horizontal_accordion__blockname) }}>
+    <div {{ bem("item-container", horizontal_accordion__item_container__modifiers, horizontal_accordion__base_class) }}>
+      {% for tab in available_tabs %}
+        <h{{ horizontal_accordion__heading_level }} {{ bem(horizontal_accordion__title_wrapper__base_class|default("title-wrapper"), horizontal_accordion__title_wrapper__modifiers, horizontal_accordion__base_class)}}>
+          <button
+            aria-controls="horizontal-accordion-content-section-{{ horizontal_accordion__paragraph_id }}-{{ loop.index }}"
+            aria-expanded="false"
+            {{ bem("button", horizontal_accordion__button__modifiers, horizontal_accordion__base_class, [ 'accordion-heading' ]) }}
+            id="horizontal-accordion-button-{{ horizontal_accordion__paragraph_id}}-{{ loop.index }}"
+          >
+            <span {{ bem(horizontal_accordion__title__base_class|default("title"), horizontal_accordion__title__modifiers, horizontal_accordion__base_class, [ "hyphenate" ]) }}>
+              {{ tab.title }}
+            </span>
 
-  {% for tab in available_tabs %}
-    {% if tab.accordion_content_modifiers %}
-      {% set horizontal_accordion__content__modifiers = tab.accordion_content_modifiers %}
-    {% endif %}
-
-    <div
-      id="horizontal-accordion-content-section-{{ horizontal_accordion__paragraph_id }}-{{ loop.index }}"
-      {{ bem("content", horizontal_accordion__content__modifiers, horizontal_accordion__base_class, [ 'accordion-content-section' ]) }}
-      aria-labelledby="horizontal-accordion-button-{{ horizontal_accordion__paragraph_id }}-{{ loop.index }}"
-      aria-hidden="true"
-    >
-      {{ tab.content }}
-
-        {% if tab.accessibility_sentences %}
-          {% set accessibility_content %}
-            {% include "@molecules/accessibility-info/accessibility-info.twig" with {
-              accessibility_information_list: tab.accessibility_sentences
-            } only %}
-          {% endset %}
-
-        <div {{ bem("accessibility-accordion", [], horizontal_accordion__base_class) }}>
-          {% include "@organisms/accordion/accordion-item.twig" with {
-            accordion_heading: "Accurate accessibility information"|t,
-            accordion_content: accessibility_content,
-            attributes: []
-          } %}
-        </div>
-
-        {% endif %}
-
+            {% include "@atoms/04-images/icons/_icon.twig" with {
+              icon_blockname: horizontal_accordion__base_class,
+              icon_base_class: "icon",
+              icon_name: "arrow-plain-new",
+              icon_decorative: true,
+            } %}
+          </button>
+        </h{{ horizontal_accordion__heading_level }}>
+      {% endfor %}
     </div>
-  {% endfor %}
-</div>
+
+    {% for tab in available_tabs %}
+      {% if tab.accordion_content_modifiers %}
+        {% set horizontal_accordion__content__modifiers = tab.accordion_content_modifiers %}
+      {% endif %}
+
+      <div
+        id="horizontal-accordion-content-section-{{ horizontal_accordion__paragraph_id }}-{{ loop.index }}"
+        {{ bem("content", horizontal_accordion__content__modifiers, horizontal_accordion__base_class, [ 'accordion-content-section' ]) }}
+        aria-labelledby="horizontal-accordion-button-{{ horizontal_accordion__paragraph_id }}-{{ loop.index }}"
+        aria-hidden="true"
+      >
+        {{ tab.content }}
+
+          {% if tab.accessibility_sentences %}
+            {% set accessibility_content %}
+              {% include "@molecules/accessibility-info/accessibility-info.twig" with {
+                accessibility_information_list: tab.accessibility_sentences
+              } only %}
+            {% endset %}
+
+          <div {{ bem("accessibility-accordion", [], horizontal_accordion__base_class) }}>
+            {% include "@organisms/accordion/accordion-item.twig" with {
+              accordion_heading: "Accurate accessibility information"|t,
+              accordion_content: accessibility_content,
+              attributes: []
+            } %}
+          </div>
+
+          {% endif %}
+
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}

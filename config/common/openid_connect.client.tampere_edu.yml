@@ -24,6 +24,12 @@ settings:
   userinfo_graph_api_use_other_mails: false
   userinfo_update_email: false
   hide_email_address_warning: true
-  subject_key: sub
-  front_channel_logout_url: ''
   prompt: {  }
+  subject_key: sub
+  verify_id_token: warn
+  issuer: ''
+  jwks_uri: ''
+  id_token_signing_algorithms:
+    - RS256
+  front_channel_logout_url: ''
+  provider_slug: ''

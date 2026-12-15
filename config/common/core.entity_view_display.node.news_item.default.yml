@@ -37,7 +37,6 @@ dependencies:
   module:
     - ds
     - entity_reference_revisions
-    - social_media
     - text
     - user
 third_party_settings:
@@ -52,6 +51,10 @@ third_party_settings:
           field_templates: default
           variant: default
     regions:
+      main_title:
+        - node_title
+      summary:
+        - field_lead
       main_image_tag:
         - 'bundle_field:node'
       publication_date:
@@ -60,10 +63,6 @@ third_party_settings:
         - field_main_image
       main_image_caption:
         - field_media_caption
-      main_title:
-        - node_title
-      summary:
-        - field_lead
       main_content:
         - field_body
         - field_paragraphs
@@ -71,16 +70,10 @@ third_party_settings:
         - field_contact_info_paragraph
         - field_author
         - field_photographer
-        - field_social_media_share
     fields:
-      'bundle_field:node':
-        plugin_id: 'bundle_field:node'
-        weight: 0
-        label: hidden
-        formatter: default
       node_title:
         plugin_id: node_title
-        weight: 4
+        weight: 0
         label: hidden
         formatter: default
         settings:
@@ -88,6 +81,11 @@ third_party_settings:
           'link class': ''
           wrapper: ''
           class: ''
+      'bundle_field:node':
+        plugin_id: 'bundle_field:node'
+        weight: 2
+        label: hidden
+        formatter: default
 id: node.news_item.default
 targetEntityType: node
 bundle: news_item
@@ -159,7 +157,7 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 5
+    weight: 1
     region: summary
   field_link_list:
     type: entity_reference_revisions_entity_view
@@ -184,36 +182,17 @@ content:
       view_mode: article_main_image_view_mode
       link: false
     third_party_settings: {  }
-    weight: 2
+    weight: 4
     region: main_image
   field_media_caption:
     type: string
     label: hidden
     settings:
       link_to_entity: false
-    third_party_settings: {  }
-    weight: 3
-    region: main_image_caption
-  field_no_category_keywords:
-    type: boolean
-    label: above
-    settings:
-      format: default
-      format_custom_false: ''
-      format_custom_true: ''
-    third_party_settings: {  }
-    weight: 6
-    region: content
-  field_no_category_topics:
-    type: boolean
-    label: above
-    settings:
-      format: default
-      format_custom_false: ''
-      format_custom_true: ''
+      link_rel: canonical
     third_party_settings: {  }
     weight: 5
-    region: content
+    region: main_image_caption
   field_paragraphs:
     type: entity_reference_revisions_entity_view
     label: hidden
@@ -258,13 +237,6 @@ content:
             suffix: ''
     weight: 11
     region: main_content
-  field_social_media_share:
-    type: social_media_default
-    label: inline
-    settings: {  }
-    third_party_settings: {  }
-    weight: 12
-    region: main_content
   published_at:
     type: timestamp
     label: hidden
@@ -289,7 +261,7 @@ content:
             lb: ''
             lb-col: false
             classes: {  }
-    weight: 1
+    weight: 3
     region: publication_date
 hidden:
   content_moderation_control: true
@@ -307,9 +279,12 @@ hidden:
   field_mailing_list_information: true
   field_markup: true
   field_minisites: true
+  field_no_category_keywords: true
+  field_no_category_topics: true
   field_partial_ingress: true
   field_search_keywords: true
   field_send_to_media: true
+  field_social_media_share: true
   field_topic: true
   field_topics: true
   langcode: true

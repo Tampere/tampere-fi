@@ -11,14 +11,16 @@
  * Unsets the 'published_at' field value for cloned nodes.
  */
 function tre_cloned_node_alteration_cloned_node_alter(&$clone, $original) {
+  $content_types = ['basic_content_page', 'blog_article', 'collection_page', 'comprehensive_plan', 'content_in_other_language', 'moderated_page', 'news_item', 'notice', 'involvement_opportunity', 'organization', 'place', 'portfolio', 'project', 'rich_article', 'small_news_item', 'city_planning_and_constructions', 'zoning_information'];
+
   if (isset($clone->published_at)) {
     unset($clone->published_at);
   }
 
-  // Reset the moderation state for cloned rich articles.
-  if ($clone->bundle() === 'rich_article'
+  // Reset the moderation state for cloned content types.
+  if (in_array($clone->bundle(), $content_types, TRUE)
     && $clone->hasField('moderation_state')) {
-    $clone->set('moderation_state', 'draft');
-    $clone->setUnpublished();
+      $clone->set('moderation_state', 'draft');
+      $clone->setUnpublished();
   }
 }

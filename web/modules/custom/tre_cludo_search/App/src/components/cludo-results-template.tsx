@@ -45,52 +45,77 @@ export function CludoResultsTemplate() {
   }, []);
 
   useEffect(() => {
-    // Create an observer to look for nodes added to the DOM.
+    // Move the Cludo chatbot into .cludo-search-chatbot (after the results)
+    // so keyboard focus and ReadSpeaker reach it in the right order.
+    // Cludo injects it after this effect runs, so watch for it.
     const observer = new MutationObserver((mutations) => {
-      // Go through each mutation, look for the cludo assistant element.
       for (const mutation of mutations) {
         mutation.addedNodes.forEach((node) => {
-          const cludoAssistant = node as HTMLElement;
-          // Once the script has added the cludo
-          // assistant to the DOM we can process it.
-          if (
-            cludoAssistant.id &&
-            cludoAssistant.id.startsWith("cludo-experience-container")
-          ) {
-            // Check if the element is already processed to possible infite loop.
-            if (cludoAssistant.getAttribute("data-processed")) {
-              return;
-            }
-
-            // Make chat element focusable and trigger click on Enter.
-            cludoAssistant.setAttribute("data-processed", "true");
-            cludoAssistant.setAttribute("tabindex", "0");
-            cludoAssistant.addEventListener("keydown", (e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                cludoAssistant.click();
-              }
-            });
-
-            const searchControls = document.querySelector(
-              ".cludo-search-controls",
-            );
-            // Move cludo assistant manually from the bottom of the page
-            // so that is focusable after the search controls.
-            if (searchControls) {
-              searchControls.appendChild(cludoAssistant);
-            }
-
-            // Disconnect the observer once the element is processed.
-            observer.disconnect();
+          if (!(node instanceof Element)) {
+            return;
           }
+          const cludoAssistantContainer =
+            node.matches(".cludo-assistant-container")
+              ? node
+              : node.querySelector(".cludo-assistant-container");
+          const cludoAssistant = cludoAssistantContainer?.closest(
+            '[id^="cludo-experience-container"]',
+          ) as HTMLElement | null;
+          if (!cludoAssistant || cludoAssistant.getAttribute("data-processed")) {
+            return;
+          }
+
+          // Make chat element focusable and trigger click on Enter.
+          cludoAssistant.setAttribute("data-processed", "true");
+          cludoAssistant.setAttribute("tabindex", "0");
+          cludoAssistant.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              cludoAssistant.click();
+            }
+          });
+
+          document
+            .querySelector(".cludo-search-chatbot")
+            ?.appendChild(cludoAssistant);
         });
       }
     });
 
-    // Run the observer.
     observer.observe(document.body, { childList: true, subtree: true });
-    // Reserve cleanup, if the observer is still running on unmount.
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    // Hide the chatbot's "Chat-historia" section from ReadSpeaker.
+    // It may appear after the chatbot mounts, so watch the body.
+    const applyRsSkip = (root: Element) => {
+      root
+        .querySelectorAll(".assistant-chat-form__chat-history-container")
+        .forEach((container) => {
+          if (!container.classList.contains("rs_skip")) {
+            container.classList.add("rs_skip");
+          }
+        });
+    };
+
+    const observer = new MutationObserver((mutations) => {
+      for (const mutation of mutations) {
+        mutation.addedNodes.forEach((node) => {
+          if (!(node instanceof Element)) {
+            return;
+          }
+          if (
+            node.matches(".assistant-chat-form__chat-history-container")
+          ) {
+            node.classList.add("rs_skip");
+          }
+          applyRsSkip(node);
+        });
+      }
+    });
+
+    observer.observe(document.body, { childList: true, subtree: true });
     return () => observer.disconnect();
   }, []);
 
@@ -122,7 +147,7 @@ export function CludoResultsTemplate() {
           ></cludo-element>
         </div>
       )}
-      <CludoHeaderResults showResults={true}/>
+      <CludoHeaderResults showResults={true} linkFocusable={false}/>
       <ResultsList
         disableTheme={true}
         className="search-page__search-results"

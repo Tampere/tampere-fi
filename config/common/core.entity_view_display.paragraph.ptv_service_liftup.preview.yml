@@ -18,6 +18,10 @@ dependencies:
     - field.field.paragraph.ptv_service_liftup.field_pob_displayed_fields
     - field.field.paragraph.ptv_service_liftup.field_service
     - field.field.paragraph.ptv_service_liftup.field_service_displayed_fields
+    - field.field.paragraph.ptv_service_liftup.field_show_e_service_count
+    - field.field.paragraph.ptv_service_liftup.field_show_phone_service_count
+    - field.field.paragraph.ptv_service_liftup.field_show_pob_count
+    - field.field.paragraph.ptv_service_liftup.field_show_web_page_count
     - field.field.paragraph.ptv_service_liftup.field_web_displayed_fields
     - paragraphs.paragraphs_type.ptv_service_liftup
   module:
@@ -94,4 +98,8 @@ hidden:
   field_heading__pob: true
   field_heading__requirements: true
   field_heading__web_page: true
+  field_show_e_service_count: true
+  field_show_phone_service_count: true
+  field_show_pob_count: true
+  field_show_web_page_count: true
   search_api_excerpt: true

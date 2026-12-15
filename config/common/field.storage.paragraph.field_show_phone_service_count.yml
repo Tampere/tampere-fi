@@ -1,0 +1,18 @@
+uuid: 70119e35-e2d6-4c81-9d46-3ef7b5eaa90e
+langcode: fi
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.field_show_phone_service_count
+field_name: field_show_phone_service_count
+entity_type: paragraph
+type: boolean
+settings: {  }
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

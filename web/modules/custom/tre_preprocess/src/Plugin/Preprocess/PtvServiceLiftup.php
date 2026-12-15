@@ -193,10 +193,8 @@ class PtvServiceLiftup extends TrePreProcessPluginBase {
     }
 
     $heading = match ($type) {
-      'phone_service' => $this->getAccordionHeadingOverride('field_heading__phone_service', count($rendered))
-        ?? new TranslatableMarkup('Call (@count)', ['@count' => count($rendered)], ['context' => 'PTV service liftup accordion heading']),
-      'web_page' => $this->getAccordionHeadingOverride('field_heading__web_page', count($rendered))
-        ?? new TranslatableMarkup('Read more (@count)', ['@count' => count($rendered)], ['context' => 'PTV service liftup accordion heading']),
+      'phone_service' => $this->buildAccordionHeading('field_heading__phone_service', 'field_show_phone_service_count', 'Call', 'Call (@count)', count($rendered)),
+      'web_page' => $this->buildAccordionHeading('field_heading__web_page', 'field_show_web_page_count', 'Read more', 'Read more (@count)', count($rendered)),
       default => throw new \InvalidArgumentException(sprintf('Unsupported service channel type: %s', $type)),
     };
 
@@ -250,8 +248,7 @@ class PtvServiceLiftup extends TrePreProcessPluginBase {
     }
 
     return $this->buildAccordion(
-      $this->getAccordionHeadingOverride('field_heading__e_service', count($rendered))
-        ?? new TranslatableMarkup('Use online services (@count)', ['@count' => count($rendered)], ['context' => 'PTV service liftup accordion heading']),
+      $this->buildAccordionHeading('field_heading__e_service', 'field_show_e_service_count', 'Use online services', 'Use online services (@count)', count($rendered)),
       $rendered,
       'electronic-service'
     );
@@ -538,36 +535,87 @@ class PtvServiceLiftup extends TrePreProcessPluginBase {
     }
 
     return $this->buildAccordion(
-      $this->getAccordionHeadingOverride('field_heading__pob', count($rendered))
-        ?? new TranslatableMarkup('Visit in person (@count)', ['@count' => count($rendered)], ['context' => 'PTV service liftup accordion heading']),
+      $this->buildAccordionHeading('field_heading__pob', 'field_show_pob_count', 'Visit in person', 'Visit in person (@count)', count($rendered)),
       $rendered,
       'places-of-business'
     );
   }
 
   /**
-   * Gets the override accordion heading, if one is set on the paragraph.
+   * Builds the accordion heading.
    *
-   * The item count is always appended to the override label.
+   * When an override heading is set on the paragraph, the heading is built
+   * from the override text. Otherwise the static default label is used.
+   * 
+   * The item count is appended only when the corresponding show-count field on
+   * the paragraph is enabled.
    *
    * @param string $override_field
    *   The machine name of the heading override field on the paragraph.
+   * @param string $show_count_field
+   *   The machine name of the boolean field that controls whether the item
+   *   count is shown in the heading.
+   * @param string $default_label
+   *   The default heading label without the count, used when no override is
+   *   set and the count is hidden.
+   * @param string $default_label_with_count
+   *   The default heading label with the @count placeholder, used when no
+   *   override is set and the count is shown.
    * @param int $count
    *   The number of items in the accordion.
    *
-   * @return \Drupal\Core\StringTranslation\TranslatableMarkup|null
-   *   The override heading, or NULL when no override is set.
+   * @return \Drupal\Core\StringTranslation\TranslatableMarkup
+   *   The accordion heading.
    */
-  private function getAccordionHeadingOverride(string $override_field, int $count): ?TranslatableMarkup {
-    $override_text = $this->getHeadingOverrideText($override_field);
-    if ($override_text === '') {
-      return NULL;
+  private function buildAccordionHeading(string $override_field, string $show_count_field, string $default_label, string $default_label_with_count, int $count): TranslatableMarkup {
+    $label = $this->getHeadingOverrideText($override_field);
+    $show_count = $this->shouldShowCount($show_count_field);
+
+    if ($label === '') {
+      // No override heading is set: use the static default label so that the
+      // existing translations of the default headings keep working.
+      $string = $show_count ? $default_label_with_count : $default_label;
+      return new TranslatableMarkup($string, [
+        '@count' => $count,
+      ], ['context' => 'PTV service liftup accordion heading']);
     }
 
-    return new TranslatableMarkup('@label (@count)', [
-      '@label' => $override_text,
-      '@count' => $count,
+    // An override heading is set: build the heading from the override text.
+    if ($show_count) {
+      return new TranslatableMarkup('@label (@count)', [
+        '@label' => $label,
+        '@count' => $count,
+      ], ['context' => 'PTV service liftup accordion heading']);
+    }
+
+    return new TranslatableMarkup('@label', [
+      '@label' => $label,
     ], ['context' => 'PTV service liftup accordion heading']);
+  }
+
+  /**
+   * Determines whether the item count should be shown in the heading.
+   *
+   * @param string $show_count_field
+   *   The machine name of the boolean field on the paragraph that controls
+   *   whether the item count is shown.
+   *
+   * @return bool
+   *   TRUE when the count should be shown. Defaults to TRUE when the
+   *   show-count field does not exist or has no value, so existing content
+   *   keeps showing the count.
+   */
+  private function shouldShowCount(string $show_count_field): bool {
+    if (!$this->paragraph->hasField($show_count_field)) {
+      return TRUE;
+    }
+
+    $field = $this->paragraph->get($show_count_field);
+    if ($field->isEmpty()) {
+      return TRUE;
+    }
+
+    return (bool) $field->value;
   }
 
   /**

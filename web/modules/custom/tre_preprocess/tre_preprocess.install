@@ -1,0 +1,63 @@
+<?php
+
+/**
+ * Increase the image caption field length from 255 to 350.
+ */
+function tre_preprocess_update_11001(): void {
+  $field_name = 'field_media_caption';
+  $entity_type = 'node';
+  $max_length = 350;
+  $column = 'field_media_caption_value';
+
+  $tables = [
+    'node__field_media_caption',
+    'node_revision__field_media_caption',
+  ];
+
+  $schema = \Drupal::database()->schema();
+
+  // 1. Update the actual database columns first.
+  $spec = [
+    'type' => 'varchar',
+    'length' => $max_length,
+    'not null' => TRUE,
+  ];
+
+  foreach ($tables as $table) {
+    if (!$schema->tableExists($table) || !$schema->fieldExists($table, $column)) {
+      throw new \RuntimeException("Missing column $table.$column");
+    }
+
+    $schema->changeField($table, $column, $column, $spec);
+  }
+
+  // 2. Update Drupal's installed field storage definition.
+  $update_manager = \Drupal::service('entity.definition_update_manager');
+
+  $definition = $update_manager->getFieldStorageDefinition(
+    $field_name,
+    $entity_type
+  );
+
+  if (!$definition) {
+    throw new \RuntimeException(
+      'Field storage node.field_media_caption not found.'
+    );
+  }
+
+  $definition->setSetting('max_length', $max_length);
+
+  // The SQL columns have already been updated above.
+  $definition->setSetting('column_changes_handled', TRUE);
+
+  $update_manager->updateFieldStorageDefinition($definition);
+
+  // 3. Update the active field storage configuration.
+  $config = \Drupal::configFactory()
+    ->getEditable('field.storage.node.field_media_caption');
+
+  $settings = $config->get('settings');
+  $settings['max_length'] = $max_length;
+
+  $config->set('settings', $settings)->save(TRUE);
+}

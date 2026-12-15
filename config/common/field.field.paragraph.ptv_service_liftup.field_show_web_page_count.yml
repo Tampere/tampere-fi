@@ -1,0 +1,23 @@
+uuid: a474f003-fc52-4696-99c1-9087e2627ac0
+langcode: fi
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_show_web_page_count
+    - paragraphs.paragraphs_type.ptv_service_liftup
+id: paragraph.ptv_service_liftup.field_show_web_page_count
+field_name: field_show_web_page_count
+entity_type: paragraph
+bundle: ptv_service_liftup
+label: 'Näytä verkkosivukanavien lukumäärät'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: Käytössä
+  off_label: 'Pois päältä'
+field_type: boolean

@@ -275,7 +275,7 @@
         "drupal/feeds_tamper": "^2.0@beta",
         "drupal/field_delimiter": "^2.0",
         "drupal/field_group": "^4.0",
-        "drupal/field_permissions": "^1.5",
+        "drupal/field_permissions": "^1.6",
         "drupal/field_states_ui": "4.x-dev",
         "drupal/file_delete": "^3.0",
         "drupal/filter_perms": "^2.0",
@@ -376,7 +376,7 @@
         "drupal/views_ef_fieldset": "^1.7",
         "drupal/views_filters_populate": "^2.1",
         "drupal/warmer": "^2.0",
-        "drupal/webform": "^6.3@RC",
+        "drupal/webform": "^6.3.1",
         "drupal/webform_paragraphs": "1.2.1",
         "drupal/webform_translation_permissions": "^2.0",
         "drush/drush": "^13",
@@ -550,9 +550,6 @@
             "drupal/metatag": {
                 "Change the value separator to ; so that multivalue tag is separated and not combined untintentionally": "./patches/metatag_multivalue_separator.patch"
             },
-            "drupal/openid_connect": {
-                "3497559 - User role cleared after log in": "https://www.drupal.org/files/issues/2025-04-16/open_id_connect_issue_3497559.patch"
-            },
             "drupal/paragraphs": {
                 "3179817: Use label instead of key in paragraph summary for List (text) fields": "https://www.drupal.org/files/issues/2023-09-27/paragraphs-use_label_instead_key_in_summary_for_string_list_fields-3179817-9_0.patch"
             },
@@ -589,7 +586,8 @@
                 "3435656 Automated Drupal 11 compatibility fixes for webform_paragraphs": "https://www.drupal.org/files/issues/2024-03-25/webform_paragraphs.8.x-1.2.rector.patch"
             },
             "drupal/migrate_override": {
-                "CARE-8676 D11 compatibility": "./patches/add_drupal_11_compatibility_migrate_override_info.patch"
+                "CARE-8676 D11 compatibility": "./patches/add_drupal_11_compatibility_migrate_override_info.patch",
+                "Field type category not translatable on Drupal 11 (use plain 'general' category)": "./patches/migrate_override-category-general.patch"
             },
             "drupal/varnish_purge": {
                 "Fix Drupal 11 ConfigFormBase constructor deprecation in varnish_image_purge": "./patches/varnish_image_purge_d11_fix.patch"
@@ -602,6 +600,9 @@
             },
             "drupal/quick_node_clone": {
                 "2975704 - Cloning Multilanguage content, editing translations causes error": "https://www.drupal.org/files/issues/2025-11-26/2975704-13.patch"
+            },
+            "drupal/markup_field": {
+                "Field type category not translatable": "./patches/markup_field-category-general.patch"
             }
         },
         "merge-plugin": {

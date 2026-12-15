@@ -12,3 +12,4 @@ userinfo_mappings:
   metatag: '0'
   role_change: '0'
   path: '0'
+force_reset_role_mappings: false

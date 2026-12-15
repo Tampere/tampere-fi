@@ -3,7 +3,8 @@
 {% set link_list__item_wrapper_element = link_list__item_wrapper_element|default("div") %}
 
 <{{ link_list__item_wrapper_element }} {{ bem("list-item", (link_list__list_item__modifiers|default([])), link_list__base_class) }} {{ link_list__item_attributes }}>
-  <a {{ bem("link", (link_list__link__modifiers|default([])), link_list__base_class) }} href="{{ link_list__item_url }}">
+  <a {{ bem("link", (link_list__link__modifiers|default([])), link_list__base_class) }} href="{{ link_list__item_url }}"
+    {% if link_list__item_accessible_label %} aria-label="{{ link_list__item_accessible_label }}"{% endif %}>
     <span {{ bem("link-text", (link_list__link_text__modifiers|default([])), link_list__base_class, [ "hyphenate" ]) }}>
       {{ link_list__item_text }}
     </span>

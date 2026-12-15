@@ -28,7 +28,6 @@ dependencies:
   module:
     - ds
     - entity_reference_revisions
-    - social_media
     - text
     - user
 third_party_settings:
@@ -43,27 +42,26 @@ third_party_settings:
           field_templates: default
           variant: default
     regions:
+      main_title:
+        - node_title
+      summary:
+        - field_lead
       publication_date:
         - published_at
       main_image:
         - field_main_image
       main_image_caption:
         - field_media_caption
-      main_title:
-        - node_title
-      summary:
-        - field_lead
       main_content:
         - field_body
         - field_paragraphs
         - field_link_list
         - field_author
         - field_photographer
-        - field_social_media_share
     fields:
       node_title:
         plugin_id: node_title
-        weight: 3
+        weight: 0
         label: hidden
         formatter: default
         settings:
@@ -123,7 +121,7 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 4
+    weight: 1
     region: summary
   field_link_list:
     type: entity_reference_revisions_entity_view
@@ -141,36 +139,17 @@ content:
       view_mode: article_main_image_view_mode
       link: false
     third_party_settings: {  }
-    weight: 1
+    weight: 3
     region: main_image
   field_media_caption:
     type: string
     label: hidden
     settings:
       link_to_entity: false
+      link_rel: canonical
     third_party_settings: {  }
-    weight: 2
+    weight: 4
     region: main_image_caption
-  field_no_category_keywords:
-    type: boolean
-    label: above
-    settings:
-      format: default
-      format_custom_false: ''
-      format_custom_true: ''
-    third_party_settings: {  }
-    weight: 6
-    region: content
-  field_no_category_topics:
-    type: boolean
-    label: above
-    settings:
-      format: default
-      format_custom_false: ''
-      format_custom_true: ''
-    third_party_settings: {  }
-    weight: 5
-    region: content
   field_paragraphs:
     type: entity_reference_revisions_entity_view
     label: hidden
@@ -215,13 +194,6 @@ content:
             suffix: ''
     weight: 9
     region: main_content
-  field_social_media_share:
-    type: social_media_default
-    label: inline
-    settings: {  }
-    third_party_settings: {  }
-    weight: 10
-    region: main_content
   published_at:
     type: timestamp
     label: hidden
@@ -246,7 +218,7 @@ content:
             lb: ''
             lb-col: false
             classes: {  }
-    weight: 0
+    weight: 2
     region: publication_date
 hidden:
   content_moderation_control: true
@@ -257,8 +229,11 @@ hidden:
   field_keywords: true
   field_life_situations: true
   field_minisites: true
+  field_no_category_keywords: true
+  field_no_category_topics: true
   field_partial_ingress: true
   field_search_keywords: true
+  field_social_media_share: true
   field_topic: true
   field_topics: true
   langcode: true

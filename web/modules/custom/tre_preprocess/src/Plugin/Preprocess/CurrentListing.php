@@ -135,6 +135,10 @@ class CurrentListing extends TrePreProcessPluginBase {
         'text' => $this->t('See all contents in this section'),
         'url' => $more_link_url,
       ];
+      $listing_title = $translated_paragraph->get('field_listing_title')->getString();
+      if ($listing_title !== '') {
+        $more_link['accessible_label'] = $this->t('All contents in the listing @title', ['@title' => $listing_title]);
+      }
       $archive_link = [
         'text' => $this->t('Search and filter all current content'),
         'url' => $archive_link_url,

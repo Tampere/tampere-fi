@@ -45,9 +45,16 @@ property. In this project we use `#cludo-search-input` selector.
 - A container for search results that matches the css selector entered
 in the `searchResultsWrapperSelector` config property.
 In this project we use `.cludo-search-results` selector.
-- -A container for search controls that matches the css selector entered in
+- A container for search controls that matches the css selector entered in
 the `controlsWrapperSelector` config property.
 In this project we use `.cludo-search-controls` selector.
+- A container for the Cludo chatbot (experience manager). The React app
+moves the Cludo chatbot into this container so that keyboard focus and
+ReadSpeaker reading order reach it after the results, pagination and the
+"muilta sivuilta" link. In this project we use `.cludo-search-chatbot`
+selector. The chatbot's "Chat-historia" section
+(`.assistant-chat-form__chat-history-container`) gets the `rs_skip` class
+so ReadSpeaker does not read it.
 
 Selectors presented above can be modified in `index.ts`.
 These elements are set `page--cludo-search.html.twig` template.<br>

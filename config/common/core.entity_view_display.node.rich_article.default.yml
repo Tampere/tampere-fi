@@ -30,7 +30,6 @@ dependencies:
   module:
     - ds
     - entity_reference_revisions
-    - social_media
     - text
     - user
 third_party_settings:
@@ -65,7 +64,6 @@ third_party_settings:
         - field_link_list
         - field_author
         - field_photographer
-        - field_social_media_share
     fields:
       node_title:
         plugin_id: node_title
@@ -159,6 +157,7 @@ content:
     label: hidden
     settings:
       link_to_entity: false
+      link_rel: canonical
     third_party_settings: {  }
     weight: 6
     region: main_image_caption
@@ -211,16 +210,10 @@ content:
     label: hidden
     settings:
       link_to_entity: false
+      link_rel: canonical
     third_party_settings: {  }
     weight: 2
     region: series_info
-  field_social_media_share:
-    type: social_media_default
-    label: above
-    settings: {  }
-    third_party_settings: {  }
-    weight: 12
-    region: main_content
   published_at:
     type: timestamp
     label: hidden
@@ -261,6 +254,7 @@ hidden:
   field_no_category_topics: true
   field_partial_ingress: true
   field_search_keywords: true
+  field_social_media_share: true
   field_topic: true
   field_topics: true
   langcode: true

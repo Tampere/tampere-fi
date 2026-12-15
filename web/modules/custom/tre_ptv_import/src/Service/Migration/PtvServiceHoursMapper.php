@@ -91,7 +91,9 @@ final class PtvServiceHoursMapper
     $hours = self::getArray($serviceHours, 'getHours');
 
     // Keep regular opening hour groups in chronological order.
-    // Hour types without fromDate are placed first.
+    // Hour types without fromDate are placed first. When the fromDate
+    // values are equal, order by toDate so that the range ending first
+    // comes first - blocks without toDate are placed last.
     usort(
       $hours,
       static function (mixed $a, mixed $b): int {
@@ -99,13 +101,23 @@ final class PtvServiceHoursMapper
           return 0;
         }
 
-        $aDate = self::getDate(self::getValue($a, 'getFromDate'));
-        $bDate = self::getDate(self::getValue($b, 'getFromDate'));
+        $aFromDate = self::getDate(self::getValue($a, 'getFromDate'));
+        $bFromDate = self::getDate(self::getValue($b, 'getFromDate'));
 
-        $aSort = $aDate?->format('Y-m-d') ?? '0000-00-00';
-        $bSort = $bDate?->format('Y-m-d') ?? '0000-00-00';
+        $aFromSort = $aFromDate?->format('Y-m-d') ?? '0000-00-00';
+        $bFromSort = $bFromDate?->format('Y-m-d') ?? '0000-00-00';
 
-        return $aSort <=> $bSort;
+        if ($aFromSort !== $bFromSort) {
+          return $aFromSort <=> $bFromSort;
+        }
+
+        $aToDate = self::getDate(self::getValue($a, 'getToDate'));
+        $bToDate = self::getDate(self::getValue($b, 'getToDate'));
+
+        $aToSort = $aToDate?->format('Y-m-d') ?? '9999-99-99';
+        $bToSort = $bToDate?->format('Y-m-d') ?? '9999-99-99';
+
+        return $aToSort <=> $bToSort;
       }
     );
 
